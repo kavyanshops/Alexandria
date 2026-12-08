@@ -1,0 +1,8 @@
+.git
+.agents
+.alexandria
+node_modules
+dist
+.env*
+docs
+*.log

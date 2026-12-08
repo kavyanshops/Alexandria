@@ -1,0 +1,147 @@
+.film-hero-art {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: -1;
+}
+.film-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(17deg, #101710f5, #101710b8 32%, #151b1124 78%);
+}
+.film-hero-art .hero-image::after { content: none; }
+@media (max-width: 640px) {
+  .film-hero-art::after { background: linear-gradient(0deg, #101710fa, #101710c2 54%, #151b1114); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .discover-film { --film-top: calc(var(--navigation-height) + 8px); }
+    .film-opening {
+      --opening-frame: min(790px, calc(100svh - var(--film-top) - 15px));
+      padding-top: 18px;
+      min-height: calc(var(--opening-frame) + clamp(185px, 31svh, 390px));
+      view-timeline-name: --opening;
+      view-timeline-inset: var(--film-top) 0;
+    }
+    .film-opening .hero-stage {
+      position: sticky;
+      top: var(--film-top);
+      min-height: var(--opening-frame);
+      margin-top: 0;
+    }
+    .film-hero-art .hero-image { inset: 0; }
+    .film-opening .hero-copy {
+      animation: opening-type linear both;
+      animation-timeline: --opening;
+      animation-range: contain 0% contain 100%;
+    }
+    @keyframes opening-type {
+      0%, 16% { transform: none; }
+      100% { transform: translate3d(0, -28px, 0); }
+    }
+
+    .reading-rooms { view-timeline-name: --rooms; }
+    .reading-rooms .room-heading,
+    .reading-rooms .room-choices,
+    .reading-rooms .room-intro,
+    .reading-rooms .room-track-wrap {
+      animation: scene-rise linear both;
+      animation-timeline: --rooms;
+    }
+    .reading-rooms .room-heading { animation-range: entry 0% entry 31%; }
+    .reading-rooms .room-choices { animation-range: entry 10% entry 43%; }
+    .reading-rooms .room-intro { animation-range: entry 18% entry 79%; }
+    .reading-rooms .room-track-wrap {
+      animation-name: room-shelves-in;
+      animation-range: entry 19% entry 88%;
+    }
+    @keyframes scene-rise {
+      from { opacity: .45; transform: translate3d(0, 34px, 0); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes room-shelves-in {
+      from { opacity: .38; transform: translate3d(32px, 24px, 0); clip-path: inset(0 0 0 12%); }
+      to { opacity: 1; transform: none; clip-path: inset(0 -16px); }
+    }
+
+    .film-feature {
+      --feature-frame: clamp(470px, 77svh, 730px);
+      min-height: calc(var(--feature-frame) + clamp(190px, 35svh, 340px));
+      view-timeline-name: --feature;
+      view-timeline-inset: calc(var(--film-top) + 38px) 0;
+    }
+    .film-feature .spotlight {
+      position: sticky;
+      top: calc(var(--film-top) + 38px);
+      min-height: var(--feature-frame);
+      margin-top: 0;
+    }
+    .film-feature .spotlight-art {
+      animation: feature-cut linear both;
+      animation-timeline: --feature;
+      animation-range: entry 0% entry 90%;
+    }
+    .film-feature .spotlight-art img {
+      animation: feature-camera linear both;
+      animation-timeline: --feature;
+      animation-range: entry 0% exit 24%;
+      transform-origin: 65% 47%;
+    }
+    .film-feature .spotlight-copy {
+      animation: feature-type linear both;
+      animation-timeline: --feature;
+      animation-range: entry 24% entry 85%;
+    }
+    @keyframes feature-cut {
+      from { clip-path: inset(10% 9%); }
+      to { clip-path: inset(0); }
+    }
+    @keyframes feature-camera {
+      from { transform: scale(1.04) translate3d(-1%, -2%, 0); }
+      to { transform: scale(1.31) translate3d(2.5%, 1.5%, 0); }
+    }
+    @keyframes feature-type {
+      from { opacity: .52; transform: translate3d(0, 48px, 0); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .collection-display { view-timeline-name: --collections; }
+    .collection-display .display-heading,
+    .collection-display .display-copy,
+    .collection-display .display-reveal,
+    .collection-display .genre-picker {
+      animation: scene-rise linear both;
+      animation-timeline: --collections;
+    }
+    .collection-display .display-heading { animation-range: entry 0% entry 34%; }
+    .collection-display .display-copy { animation-range: entry 10% entry 60%; }
+    .collection-display .display-reveal { animation-range: entry 20% entry 74%; }
+    .collection-display .genre-picker { animation-range: entry 39% entry 95%; }
+    .film-footer .footer-brand {
+      animation: end-title linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 82%;
+    }
+    @keyframes end-title {
+      from { opacity: .35; clip-path: inset(0 0 85%); transform: translate3d(0, 22px, 0); }
+      to { opacity: 1; clip-path: inset(0); transform: none; }
+    }
+
+    .discover-film :is(.hero-copy, .room-intro, .room-track-wrap, .spotlight-copy, .display-copy, .display-reveal, .genre-picker):has(:focus-visible),
+    .film-footer .footer-brand:has(:focus-visible) { animation: none; }
+
+    @media (max-width: 640px) {
+      .film-opening { --opening-frame: max(425px, calc(83svh - var(--navigation-height))); }
+        .film-feature { --feature-frame: max(485px, 70svh); }
+      .collection-display .display-reveal { animation-range: entry 26% entry 79%; }
+      .collection-display .genre-picker { animation-range: entry 48% cover 26%; }
+    }
+    @media (max-height: 560px) {
+      .film-opening, .film-feature { min-height: 0; }
+      .film-opening .hero-stage, .film-feature .spotlight { position: relative; top: auto; }
+      .film-opening .hero-copy { animation: none; }
+    }
+  }
+}

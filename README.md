@@ -21,7 +21,7 @@ DRAFT NOTES — safe to delete before publishing (HTML comments are not rendered
 <p><strong>Three libraries. One reader.<br/>The book adapts to the reader, not the reader to the book.</strong></p>
 
 ![Stage: early-stage concept](https://img.shields.io/badge/stage-early--stage_concept-C9A227?style=flat-square&labelColor=0B1026)
-![Implementation: not yet established](https://img.shields.io/badge/implementation-not_yet_established-E0A030?style=flat-square&labelColor=0B1026)
+![Implementation: local prototype](https://img.shields.io/badge/implementation-local_prototype-2B826F?style=flat-square&labelColor=0B1026)
 ![Research: interviews not yet run](https://img.shields.io/badge/research-interviews_not_yet_run-E0A030?style=flat-square&labelColor=0B1026)
 ![Focus: accessibility-first reading](https://img.shields.io/badge/focus-accessibility--first_reading-2BB3A3?style=flat-square&labelColor=0B1026)
 ![Model: freemium](https://img.shields.io/badge/model-freemium-5B3FA0?style=flat-square&labelColor=0B1026)
@@ -56,7 +56,7 @@ DRAFT NOTES — safe to delete before publishing (HTML comments are not rendered
 - **One reader** sits underneath all three, designed to adapt to each reader's needs.
 
 > [!IMPORTANT]
-> **Alexandria is an early-stage concept.** The project materials establish the product concept, a target-audience hypothesis, a business model, market *assumptions*, a planned research study, and an indicative roadmap. They do **not** establish that the product is launched, fully built, production-ready, or in use by customers. Everything described below as a feature is **proposed** unless explicitly stated otherwise.
+> **Alexandria is an early-stage concept.** The project materials establish the product concept, a target-audience hypothesis, a business model, market *assumptions*, a planned research study, and an indicative roadmap. They do **not** establish that the product is launched, fully built, production-ready, or in use by customers. The current checkout includes a local prototype. See [Repository and Technology Stack](#repository-and-technology-stack) for what is available to run today.
 
 **Quick navigation:** [Vision](#the-vision) · [Problem](#the-problem) · [Solution](#three-libraries-one-reader) · [Architecture](#product-architecture) · [Accessibility](#accessibility-first-reading) · [Value](#product-value-proposition) · [Persona](#target-customer-meera) · [Business model](#business-model) · [Market](#market-sizing-and-statistics) · [Validation](#validation-and-research-methodology) · [Roadmap](#roadmap-and-funding-stages) · [Status](#current-project-status)
 
@@ -684,13 +684,14 @@ All of the following are **proposed or planned**, not confirmed as implemented.
 
 ## Repository and Technology Stack
 
-The project materials do not establish an implementation stack, and no source code, dependency manifest, or build configuration was available when this README was written. Accordingly:
+The checkout contains a React/Vite implementation of the World Library, browser-local My Library, and an adjustable reader for 46 bundled editions across ten collections and private EPUB imports. My Library supports original EPUB downloads and a reading-data export. Username/password accounts keep separate browser-local profiles. The reader includes bookmarks, keyboard navigation, accessible type controls and on-device read-aloud settings. The sections above describe the broader product concept and roadmap.
 
-- **No technology stack is documented here.**
-- **No installation or development commands are provided.**
-- **No environment variables, scripts, or tests are described.**
+Run `npm ci` and `npm run dev` to start locally. Run `npm run lint` and `npm run build` to check the code and build the static site.
 
-When implementation begins, this section should be updated with the actual language and framework, package manager, setup steps, required configuration, and test commands.
+- [Product requirements](docs/PRD.md)
+- [Design system](docs/DESIGN-SYSTEM.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Deployment](docs/DEPLOYMENT.md)
 
 ---
 

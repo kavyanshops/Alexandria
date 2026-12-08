@@ -22,3 +22,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Alexandria account database
+.alexandria/
+
+
+# Local tooling and deployment credentials
+.agents/
+.codex/
+.vercel/
+.env
+.env.*
+skills-lock.json
+
+# Library walkthrough reference photos retained for local design work
+/public/hall/evora-*.webp
+/public/hall/long-room*.webp
+/public/hall/reference-*.webp
